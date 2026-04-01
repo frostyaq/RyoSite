@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryo - A renomada baixista da Kessoku Band</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+<style>
+/* Reset básico de CSS de sempre */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #030712; /* Fundo quase preto, peguei a paleta do Tailwind */
+    color: #f3f4f6;
+    line-height: 1.6;
+    overflow-x: hidden; /* Pra evitar aquela barra de rolagem horizontal chata no mobile */
+    
+    /* Esses gradients dão um efeito de luz de estúdio no fundo. Ficou pica. */
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(37, 99, 235, 0.08), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.08), transparent 25%);
+}
+
+/* Scrollbar customizada pra não ficar com aquela padrãotona feia do Windows/Chrome */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #030712;
+}
+::-webkit-scrollbar-thumb {
+    background: #1e3a8a;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #2563eb;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Classe curinga pra fazer o texto com gradiente (tô usando no nome dela ali no header) */
+.text-gradient {
+    background: linear-gradient(135deg, #60a5fa, #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ================= HERO SECTION (Parte Principal) ================= */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 100vh;
+    padding: 120px 0;
+    gap: 60px;
+    position: relative;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 650px;
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -1px; /* Deixa as letras mais grudadinhas, visual mais moderno */
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: #9ca3af;
+    margin-bottom: 24px;
+    font-weight: 500;
+}
+
+.hero-desc {
+    font-size: 1.05rem;
+    color: #6b7280;
+    margin-bottom: 48px;
+    max-width: 500px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.btn {
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+/* Botão azul do Discord */
+.btn-primary {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.39);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+
+/* Botão transparente pro Servidor de Suporte */
+.btn-secondary {
+    background-color: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    color: #f3f4f6;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Container da imagem flutuando. Se o scroll do site ficar bugando em PC fraco eu tiro dps */
+.hero-image-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+    animation: float 6s ease-in-out infinite;
+}
+
+.hero-image-card {
+    background: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(20px);
+    border-radius: 32px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    position: relative;
+}
+
+.hero-image {
+    width: 420px;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 24px;
+    transition: transform 0.5s ease;
+}
+
+/* Dar um zoomzinho na imagem da Ryo quando passar o mouse por cima */
+.hero-image-card:hover .hero-image {
+    transform: scale(1.02);
+}
+
+/* Aqueles ícones de nota musical voando nos cantos da imagem dela */
+.floating-icon {
+    position: absolute;
+    background: rgba(17, 24, 39, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 16px;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #60a5fa;
+    font-size: 28px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    animation: pulseGlow 3s infinite alternate;
+}
+
+.icon-top-right {
+    top: -20px;
+    right: -20px;
+}
+
+.icon-bottom-left {
+    bottom: -20px;
+    left: -20px;
+    animation-delay: 1.5s; /* Delayzinho pra não pulsar as duas caixas juntas, fica mais orgânico */
+}
+
+/* ================= FEATURES ================= */
+.features {
+    padding: 80px 0 120px;
+}
+
+.section-title {
+    font-size: 2.75rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #9ca3af;
+    margin-bottom: 60px;
+    font-size: 1.1rem;
+}
+
+/* Grid com 3 colunas pros cards (no mobile quebra pra 1, ver la embaixo dps) */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.feature-card {
+    background: rgba(17, 24, 39, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 24px;
+    padding: 40px 32px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glow azul invadindo o card quando dá hover, deu trabalho mas ficou show */
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(59, 130, 246, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(59, 130, 246, 0.1);
+}
+
+.feature-card:hover::before {
+    opacity: 1;
+}
+
+.feature-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #1e3a8a, #172554);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #60a5fa;
+    font-size: 28px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.feature-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #f3f4f6;
+}
+
+.feature-desc {
+    color: #9ca3af;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* ================= COMMANDS ================= */
+.commands {
+    padding: 100px 0;
+    /* Degradê escurinho pra dar uma separada na sessão e destacar os comandos */
+    background: linear-gradient(180deg, transparent, rgba(17, 24, 39, 0.8) 20%, rgba(17, 24, 39, 0.8) 80%, transparent);
+}
+
+.commands-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.command-list {
+    display: grid;
+    gap: 16px;
+}
+
+.command-item {
+    background: rgba(3, 7, 18, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.command-item:hover {
+    background: rgba(17, 24, 39, 0.9);
+    border-color: rgba(59, 130, 246, 0.4);
+    transform: scale(1.01);
+}
+
+.command-name {
+    color: #60a5fa;
+    font-family: monospace; /* Fonte com espaçamento igual pra parecer comando no terminal mesmo */
+    font-size: 1.1rem;
+    font-weight: 700;
+    min-width: 160px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Coloca aquela barrinha '/' antes do comando automático, menos trabalho rs */
+.command-name::before {
+    content: '/';
+    color: #3b82f6;
+    opacity: 0.5;
+}
+
+.command-desc {
+    color: #d1d5db;
+    font-size: 1rem;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    padding: 80px 0 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-link {
+    color: #9ca3af;
+    font-size: 1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    border: 1px solid transparent;
+}
+
+.footer-link:hover {
+    color: #60a5fa;
+    background: rgba(59, 130, 246, 0.05);
+    border-color: rgba(59, 130, 246, 0.2);
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    text-align: center;
+    color: #4b5563;
+    font-size: 0.9rem;
+}
+
+/* ================= ANIMAÇÕES GERAIS ================= */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+    from { box-shadow: 0 0 10px rgba(59, 130, 246, 0.2); border-color: rgba(59, 130, 246, 0.3); }
+    to { box-shadow: 0 0 25px rgba(59, 130, 246, 0.6); border-color: rgba(59, 130, 246, 0.8); }
+}
+
+/* ================= RESPONSIVO (MOBILE/TABLET) ================= */
+/* Lembrar de testar no meu celular dps pra ver se a Ryo não espremeu as coisas kkk */
+@media (max-width: 1024px) {
+    .hero-title { font-size: 3.5rem; }
+    .hero-image { width: 350px; height: 350px; }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 80px 0;
+        gap: 40px;
+    }
+    .hero-desc { margin: 0 auto 32px; }
+    .hero-buttons { justify-content: center; }
+    .hero-image { width: 100%; max-width: 400px; height: auto; }
+    .features-grid { grid-template-columns: 1fr; } /* No mobile tem que ficar 1 por linha senão explode a tela */
+    .command-item { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .footer-content { flex-direction: column; align-items: center; gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<main>
+    <section class="hero container">
+        <div class="hero-content">
+            <h1 class="hero-title">A renomada baixista da <br><span class="text-gradient">Kessoku Band</span></h1>
+            <p class="hero-subtitle">Agora em turnê pelo seu servidor do Discord.</p>
+            <p class="hero-desc">Como musicista por excelência que eu sou, posso fazer qualquer coisa — Só não espere que eu faça de graça.</p>
+            
+            <div class="hero-buttons">
+                <a href="https://discord.com/oauth2/authorize?client_id=886411005368860694&permissions=8&integration_type=0&scope=bot" target="_blank" class="btn btn-primary">
+                    <i class="ph-fill ph-discord-logo"></i> Adicionar ao Discord
+                </a>
+                <a href="https://discord.gg/capv7GTXNS" target="_blank" class="btn btn-secondary">
+                    <i class="ph ph-headset"></i> Servidor de Suporte
+                </a>
+            </div>
+        </div>
+        
+        <div class="hero-image-wrapper">
+            <div class="hero-image-card">
+                <div class="floating-icon icon-top-right">
+                    <i class="ph-fill ph-music-notes-simple"></i>
+                </div>
+                <img src="PSX_20250927_145910.png" alt="Ryo Bot" class="hero-image">
+                <div class="floating-icon icon-bottom-left">
+                    <i class="ph-fill ph-headphones"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features container">
+        <h2 class="section-title">Por que escolher a <span class="text-gradient">Ryo</span>?</h2>
+        <p class="section-subtitle">Afinada para entregar a melhor experiência.</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="ph-fill ph-speaker-hifi"></i></div>
+                <h3 class="feature-title">Som Impecável</h3>
+                <p class="feature-desc">Qualidade de áudio superior para uma experiência musical cristalina e sem cortes no seu canal de voz.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="ph-fill ph-playlist"></i></div>
+                <h3 class="feature-title">Playlists Completas</h3>
+                <p class="feature-desc">Suporte nativo para carregar suas playlists gigantes do SoundCloud em questão de segundos.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="ph-fill ph-arrows-clockwise"></i></div>
+                <h3 class="feature-title">Loop Infinito</h3>
+                <p class="feature-desc">Ficou viciado em uma música? Repita a faixa atual ou a fila inteira quantas vezes o seu coração mandar.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="ph-fill ph-faders"></i></div>
+                <h3 class="feature-title">Controle Total</h3>
+                <p class="feature-desc">Pausar, pular, voltar, misturar. Comandos intuitivos em slash para você ditar o ritmo da sessão.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="ph-fill ph-queue"></i></div>
+                <h3 class="feature-title">Fila Inteligente</h3>
+                <p class="feature-desc">Adicione dezenas de músicas sem preocupação. O sistema organiza tudo pra você aproveitar o show.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="ph-fill ph-plugs-connected"></i></div>
+                <h3 class="feature-title">Disponibilidade</h3>
+                <p class="feature-desc">Sempre com o baixo afinado e pronta para entrar no palco. Zero quedas, apenas música rolando 24/7.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="commands">
+        <div class="commands-container container">
+            <h2 class="section-title">Comandos</h2>
+            <p class="section-subtitle">Esses comandos só funcionam porque eu toco impecavelmente, lembre-se disso.</p>
+            
+            <div class="command-list">
+                <div class="command-item">
+                    <span class="command-name">tocar</span>
+                    <span class="command-desc">A base perfeita pra qualquer música — eu, claro.</span>
+                </div>
+                <div class="command-item">
+                    <span class="command-name">playlist</span>
+                    <span class="command-desc">Quer um setlist inteiro? Jogue o link, eficiente e lucrativo.</span>
+                </div>
+                <div class="command-item">
+                    <span class="command-name">fila</span>
+                    <span class="command-desc">A fila dos impacientes. Veja quem vem depois.</span>
+                </div>
+                <div class="command-item">
+                    <span class="command-name">pular</span>
+                    <span class="command-desc">Quando a música não paga... digo, não vale o tempo, eu pulo.</span>
+                </div>
+                <div class="command-item">
+                    <span class="command-name">loop</span>
+                    <span class="command-desc">O mesmo som, de novo e de novo. Se você gostar de insistir.</span>
+                </div>
+                <div class="command-item">
+                    <span class="command-name">pausar</span>
+                    <span class="command-desc">Silêncio temporário. Às vezes é necessário.</span>
+                </div>
+                <div class="command-item">
+                    <span class="command-name">continuar</span>
+                    <span class="command-desc">Quando o silêncio já virou incômodo.</span>
+                </div>
+                <div class="command-item">
+                    <span class="command-name">parar</span>
+                    <span class="command-desc">Show encerrado. Simples assim.</span>
+                </div>
+                <div class="command-item">
+                    <span class="command-name">tocandoagora</span>
+                    <span class="command-desc">Caso você não lembre nem do que está ouvindo.</span>
+                </div>
+            </div>
+            <p style="text-align: center; color: #4b5563; margin-top: 32px; font-size: 0.9rem;">Todos os comandos contém a função slash nativa do Discord.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <a href="https://gist.github.com/frostyaq/204c2e2d0168107d375a3f70346e5e8c" target="_blank" class="footer-link">
+                <i class="ph ph-shield-check"></i> Política de Privacidade
+            </a>
+            <a href="https://gist.github.com/frostyaq/20cffe8111ba6bbf7edd18fef9522d89" target="_blank" class="footer-link">
+                <i class="ph ph-file-text"></i> Termos de Serviço
+            </a>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 eifrosty. Todos os direitos reservados.
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
